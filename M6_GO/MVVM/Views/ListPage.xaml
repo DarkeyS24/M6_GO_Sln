@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="M6_GO.MVVM.Views.ListPage"
+             Title="ListPage">
+    <Grid RowDefinitions="100, *">
+        <Grid ColumnDefinitions="340, 250, *" x:Name="grid">
+            <Label Text="Meus Atendimentos" VerticalOptions="Center" Margin="15,0,0,0" HorizontalOptions="Center" FontAttributes="Bold" FontSize="34"/>
+            <Button Clicked="OnClickToSchedule" TextColor="Black" BorderColor="Black" BackgroundColor="White" BorderWidth="2" Grid.Column="1" HorizontalOptions="Center" VerticalOptions="Center" WidthRequest="220" FontAttributes="Bold" FontSize="18" Text="+ Novo Atendimento"/>
+            <VerticalStackLayout Grid.Column="2" VerticalOptions="Center" HorizontalOptions="Center">
+                <Label Text="Paciente" FontSize="24" HorizontalTextAlignment="Center" FontAttributes="Bold"/>
+                <Border Stroke="Black" StrokeThickness="2" StrokeShape="RoundRectangle 10">
+                    <Picker HorizontalTextAlignment="Center" x:Name="picker" SelectedIndexChanged="OnIndexChangeToList" FontAttributes="Bold" WidthRequest="170" FontSize="24"/>
+                </Border>
+            </VerticalStackLayout>
+        </Grid>
+
+        <ScrollView Grid.Row="1">
+            <CollectionView x:Name="collection">
+                <CollectionView.Header>
+                    <Grid ColumnDefinitions="50,*,*,*,*">
+                        <Label BackgroundColor="Gray" HorizontalTextAlignment="Center" Text="#" FontSize="24" FontAttributes="Bold"/>
+                        <Label Grid.Column="1" BackgroundColor="Gray" Text="Nome" FontSize="24" FontAttributes="Bold"/>
+                        <Label Grid.Column="2" BackgroundColor="Gray" Text="Tipo" FontSize="24" FontAttributes="Bold"/>
+                        <Label Grid.Column="3" BackgroundColor="Gray" Text="Status" FontSize="24" FontAttributes="Bold"/>
+                        <Label Grid.Column="4" BackgroundColor="Gray" Text="Horário" FontSize="24" FontAttributes="Bold"/>
+                    </Grid>
+                </CollectionView.Header>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <VerticalStackLayout>
+                            <Grid ColumnDefinitions="50,*,*,*,*">
+                                <Label Text="{Binding Id}" BackgroundColor="LightGray" FontSize="24" FontAttributes="Bold"/>
+                                <Label Grid.Column="1" BackgroundColor="LightGray" Text="{Binding Idoso.Nome}" FontSize="24" FontAttributes="Bold"/>
+                                <Label Grid.Column="2" BackgroundColor="LightGray" Text="{Binding Procedimento}" FontSize="24" FontAttributes="Bold"/>
+                                <Label Grid.Column="3" BackgroundColor="LightGray" Text="{Binding Status}" FontSize="24" FontAttributes="Bold"/>
+                                <Label Grid.Column="4" BackgroundColor="LightGray" Text="{Binding Data_Hora, StringFormat='{}{0:dd/MM/yyyy HH:mm}'}" FontSize="22" FontAttributes="Bold"/>
+                            </Grid>
+                            <Border Stroke="Gray" StrokeThickness="2"/>
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </ScrollView>
+
+        <Border IsVisible="False" x:Name="border" WidthRequest="600" HeightRequest="800" BackgroundColor="White" Stroke="Black" HorizontalOptions="Center" VerticalOptions="Center" StrokeThickness="2" StrokeShape="RoundRectangle" Grid.Row="1">
+            <VerticalStackLayout Padding="10">
+                <StackLayout Orientation="Horizontal">
+                    <Label Text="Novo registro de atendimento" FontAttributes="Bold" TextColor="Black" FontSize="24"/>
+                    <Label Text="X" TextColor="Black" FontSize="30" Margin="210,0,0,0">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnTapToClose"/>
+                        </Label.GestureRecognizers>
+                    </Label>
+                </StackLayout>
+                <Border Stroke="Black" StrokeThickness="1"/>
+
+                <Label Margin="20,30,0,15" Text="Procedimento" TextColor="Black" FontSize="24"/>
+                <Border Margin="20,0,0,30" Stroke="Black" HorizontalOptions="Start" WidthRequest="540" StrokeThickness="2" StrokeShape="RoundRectangle 10">
+                    <Picker Margin="5" x:Name="pickerProcedimento" FontSize="24"/>
+                </Border>
+
+                <HorizontalStackLayout Spacing="15">
+                    <VerticalStackLayout>
+                        <Label Margin="20,0,0,15" Text="Data" FontSize="24"/>
+                        <Border Margin="20,0,0,0" Stroke="Black" HorizontalOptions="Start" WidthRequest="250" StrokeThickness="2" StrokeShape="RoundRectangle 10">
+                            <DatePicker x:Name="datePicker" Margin="5" FontSize="24"/>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout>
+                        <Label Margin="20,0,0,15" Text="Hora" FontSize="24"/>
+                        <Border Margin="20,0,0,0" Stroke="Black" HorizontalOptions="Start" WidthRequest="250" StrokeThickness="2" StrokeShape="RoundRectangle 10">
+                            <TimePicker x:Name="timePicker" Margin="5" FontSize="24"/>
+                        </Border>
+                    </VerticalStackLayout>
+                </HorizontalStackLayout>
+
+                <Label Text="Observações" FontSize="24" Margin="20,30,0,15"/>
+                <Border WidthRequest="540" Margin="0,0,0,30" Stroke="Black" StrokeThickness="2" StrokeShape="RoundRectangle 10">
+                    <Editor x:Name="editor" WidthRequest="530" Margin="5" HeightRequest="250" FontSize="24"/>
+                </Border>
+
+                <Border Stroke="Black" StrokeThickness="1"/>
+
+                <StackLayout Orientation="Horizontal" Margin="0,15,0,0" Spacing="15" HorizontalOptions="End">
+                    <Button Text="Cancelar" Clicked="OnClickToCancel" FontSize="24" WidthRequest="180" TextColor="Black" BorderColor="Black" BorderWidth="2" BackgroundColor="White"/>
+                    <Button Text="Ok" Clicked="OnClickToSave" FontSize="24" WidthRequest="80" TextColor="White" BorderColor="Black" BorderWidth="2" BackgroundColor="#512BD4"/>
+                </StackLayout>
+            </VerticalStackLayout>
+        </Border>
+    </Grid>
+</ContentPage>
